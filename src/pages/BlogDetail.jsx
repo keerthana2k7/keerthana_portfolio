@@ -28,12 +28,11 @@ export default function BlogDetail() {
       className="page-container"
       initial={{ opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4 }}
-    >
+      transition={{ duration: 0.4 }}>
+
       <Link to="/blog" className="back-link">
         <ArrowLeft size={16} /> Back to Blog
       </Link>
-
       <article className="surface-card" style={{ marginBottom: 28 }}>
         <span className="status-badge sky" style={{ marginBottom: 12 }}>
           {post.category}
