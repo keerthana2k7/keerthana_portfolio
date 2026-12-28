@@ -5,9 +5,8 @@ import { motion, AnimatePresence } from "framer-motion";
 const links = [
   { label: "Home", to: "/" },
   { label: "Projects", to: "/projects" },
-  { label: "Gallery", to: "/gallery" },
   { label: "Skills", to: "/skills" },
-  { label: "Certificates", to: "/certificates" },
+  { label: "Certifications", to: "/certificates" },
   { label: "Blog", to: "/blog" },
   { label: "Resume", to: "/resume" },
   { label: "About Me", to: "/about" },
@@ -37,6 +36,7 @@ export default function Navbar() {
       {/* --- Navbar --- */}
       <nav
         ref={navRef}
+        aria-label="Primary Navigation"
         style={{
           position: "sticky",
           top: 0,
@@ -69,7 +69,7 @@ export default function Navbar() {
           <div style={{ display: "flex", flexDirection: "column" }}>
             <h1 style={{ margin: 0, fontSize: 14 }}>Keerthana R</h1>
             <div style={{ fontSize: 12, color: "var(--muted)" }}>
-              Java Backend • Full Stack Developer
+              AWS SAA-C03 • Java &amp; Full-Stack
             </div>
           </div>
         </div>
@@ -144,6 +144,8 @@ export default function Navbar() {
         {showButton && (
           <div className="mobile-btn">
             <button
+              aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+              aria-expanded={isOpen}
               style={{
                 background: "none",
                 border: "none",
@@ -184,6 +186,7 @@ export default function Navbar() {
             }}
           >
             <button
+              aria-label="Close navigation menu"
               style={{
                 position: "absolute",
                 top: "1rem",

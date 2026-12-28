@@ -1,6 +1,13 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { FaUniversity, FaSchool, FaGraduationCap, FaBriefcase, FaAward, FaUsers } from "react-icons/fa";
+import { FaBriefcase, FaGraduationCap, FaUniversity, FaUsers } from "react-icons/fa";
+import {
+  COMMUNITY_AND_LEADERSHIP,
+  EDUCATION,
+  INTERNSHIPS,
+  PROFILE,
+} from "../data/portfolioData";
+import photo from "../../public/photo.jpg";
 
 const AboutMe = () => {
   return (
@@ -17,11 +24,10 @@ const AboutMe = () => {
         padding: "3rem 1rem",
       }}
     >
-      {/* --- About Me Container --- */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.2, duration: 0.8 }}
+        transition={{ delay: 0.15, duration: 0.7 }}
         style={{
           width: "100%",
           maxWidth: "1100px",
@@ -29,75 +35,81 @@ const AboutMe = () => {
           marginTop: "1rem",
           lineHeight: 1.8,
           background: "rgba(255,255,255,0.04)",
-          padding: "3rem 3.5rem",
+          padding: "2.5rem 2.5rem",
           borderRadius: "18px",
           boxShadow: "0 0 25px rgba(0, 150, 255, 0.08)",
           backdropFilter: "blur(10px)",
           border: "1px solid rgba(255,255,255,0.06)",
         }}
       >
-        {/* --- Header --- */}
-        <h2
+        <div
           style={{
-            fontSize: "2.2rem",
-            marginBottom: "1.2rem",
-            background: "linear-gradient(90deg, var(--accent), var(--accent-2))",
-            WebkitBackgroundClip: "text",
-            color: "transparent",
-            fontWeight: 800,
+            display: "flex",
+            alignItems: "center",
+            gap: "1.8rem",
+            flexWrap: "wrap",
+            marginBottom: "1.4rem",
           }}
         >
-          About Me
-        </h2>
+          <img
+            src={photo}
+            alt="Keerthana R"
+            style={{
+              width: 112,
+              height: 112,
+              borderRadius: "50%",
+              objectFit: "cover",
+              border: "2px solid var(--accent)",
+              boxShadow: "0 0 22px rgba(0, 150, 255, 0.2)",
+              flexShrink: 0,
+            }}
+          />
+          <div style={{ flex: 1, minWidth: 240 }}>
+            <h2
+              style={{
+                fontSize: "2.2rem",
+                margin: "0 0 0.5rem 0",
+                background: "linear-gradient(90deg, var(--accent), var(--accent-2))",
+                WebkitBackgroundClip: "text",
+                color: "transparent",
+                fontWeight: 800,
+              }}
+            >
+              About Me
+            </h2>
+            <p style={{ fontSize: "1.06rem", color: "rgba(255,255,255,0.92)", margin: 0 }}>
+              I am <strong>{PROFILE.name}</strong> — a <strong>B.E. Computer Science and Engineering</strong> undergraduate at{" "}
+              <strong>Kongu Engineering College</strong> (CGPA: 8.00/10, expected graduation June 2028) and an{" "}
+              <strong>AWS Certified Solutions Architect – Associate (SAA-C03)</strong>.
+            </p>
+          </div>
+        </div>
 
-        {/* --- Description --- */}
-        <p
-          style={{
-            fontSize: "1.1rem",
-            color: "rgba(255,255,255,0.9)",
-            marginBottom: "1.2rem",
-          }}
-        >
-          Hi! I’m <strong>Keerthana R</strong> — a <strong>Computer Science Engineering</strong> student at{" "}
-          <strong>Kongu Engineering College</strong> with a deep passion for engineering high-reliability backend systems,
-          scalable full-stack architectures, and robust problem-solving software.
+        <p style={{ fontSize: "1.02rem", color: "rgba(255,255,255,0.82)", marginBottom: "1rem" }}>
+          I am currently a college student with no active employment or internship role. I have completed two internships:
+          a 6-month <strong>Java Backend Internship at Zoho Corporation</strong> (Dec 2025 – May 2026) and an{" "}
+          <strong>AI Prompt Engineering Internship at Virdhi Tech Lab Pvt. Ltd.</strong> (Jun 2026 – Jul 2026).
         </p>
 
-        <p
-          style={{
-            fontSize: "1.05rem",
-            color: "rgba(255,255,255,0.8)",
-            marginBottom: "1.2rem",
-          }}
-        >
-          With real-world industry experience as a <strong>Software Development Intern at Zoho Corporation</strong> and an{" "}
-          <strong>AI Prompt Engineering Intern at Virdhi Tech Lab</strong>, I combine solid foundations in Data Structures & Algorithms,
-          Object-Oriented Programming (OOP), and Relational Database Schema Design to deliver clean, production-grade solutions.
+        <p style={{ fontSize: "1.02rem", color: "rgba(255,255,255,0.82)", marginBottom: "2rem" }}>
+          My project work focuses on backend engineering, relational database design, full-stack web development, and cloud-ready
+          architectures—including <strong>EduCloud</strong> (Spring Boot + React), <strong>RVKS Farm Management System</strong>{" "}
+          (Flask + PWA), and <strong>Smart Canteen System</strong> (Java Swing + JDBC + MySQL). Outside coursework, I contribute
+          to open-source initiatives like <strong>TNEBooks</strong> and participate actively in the{" "}
+          <strong>Tamil Nadu Java User Group (TNJUG)</strong> and Kongu Engineering College’s Open Source Lab.
         </p>
 
-        <p
-          style={{
-            fontSize: "1.05rem",
-            color: "rgba(255,255,255,0.8)",
-            marginBottom: "2rem",
-          }}
-        >
-          I am a <strong>Smart India Hackathon (SIH 2025) Pre-Finalist</strong> selected among 1,000+ national teams, an active open-source
-          contributor with <strong>TNEBooks educational initiatives</strong>, and an involved member of the{" "}
-          <strong>Tamil Nadu Java User Group (TNJUG)</strong> and Kongu Engineering College’s <strong>Open Source Lab</strong>.
-        </p>
-
-        {/* --- Experience Section --- */}
+        {/* Internship Experience */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          style={{ marginTop: "2.5rem" }}
+          transition={{ duration: 0.5 }}
+          style={{ marginTop: "2.2rem" }}
         >
           <h3
             style={{
-              fontSize: "1.6rem",
+              fontSize: "1.55rem",
               marginBottom: "1.2rem",
               background: "linear-gradient(90deg, var(--accent), var(--accent-2))",
               WebkitBackgroundClip: "text",
@@ -107,233 +119,129 @@ const AboutMe = () => {
               gap: 10,
             }}
           >
-            <FaBriefcase color="var(--accent)" /> Professional Experience
+            <FaBriefcase color="var(--accent)" /> Internship Experience (Completed)
           </h3>
 
           <div style={{ display: "flex", flexDirection: "column", gap: "1.2rem" }}>
-            {/* Zoho Experience Card */}
-            <motion.div
-              whileHover={{ scale: 1.01, boxShadow: "0 0 25px rgba(0, 150, 255, 0.15)" }}
-              transition={{ duration: 0.3 }}
-              style={{
-                background: "rgba(255,255,255,0.03)",
-                borderRadius: "14px",
-                padding: "1.6rem 2rem",
-                border: "1px solid rgba(255,255,255,0.08)",
-              }}
-            >
-              <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 8 }}>
-                <h4 style={{ color: "var(--accent-2)", fontSize: "1.2rem", margin: 0, fontWeight: 700 }}>
-                  Software Development Intern — Zoho Corporation Private Limited
-                </h4>
-                <span style={{ color: "var(--muted)", fontSize: "0.9rem" }}>Dec 2025 – May 2026</span>
-              </div>
-              <p style={{ color: "#aaa", fontSize: "0.95rem", margin: "4px 0 10px 0" }}>
-                Backend-focused role, Technical Staff team | Coimbatore / Chennai, India
-              </p>
-              <ul style={{ color: "rgba(255,255,255,0.8)", fontSize: "0.95rem", paddingLeft: "1.2rem", margin: 0, lineHeight: 1.6 }}>
-                <li>Engineered and maintained software modules using Java and Object-Oriented principles, improving application reliability.</li>
-                <li>Reviewed and updated Java codebases alongside senior backend engineers, applying clean architecture to internal systems.</li>
-                <li>Diagnosed and resolved backend issues in a production environment; earned a 'Good' performance rating on the official certificate.</li>
-              </ul>
-            </motion.div>
-
-            {/* Virdhi Experience Card */}
-            <motion.div
-              whileHover={{ scale: 1.01, boxShadow: "0 0 25px rgba(0, 150, 255, 0.15)" }}
-              transition={{ duration: 0.3 }}
-              style={{
-                background: "rgba(255,255,255,0.03)",
-                borderRadius: "14px",
-                padding: "1.6rem 2rem",
-                border: "1px solid rgba(255,255,255,0.08)",
-              }}
-            >
-              <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 8 }}>
-                <h4 style={{ color: "var(--accent-2)", fontSize: "1.2rem", margin: 0, fontWeight: 700 }}>
-                  AI Prompt Engineer Intern — Virdhi Tech Lab Pvt Ltd
-                </h4>
-                <span style={{ color: "var(--muted)", fontSize: "0.9rem" }}>Jun 2026 – Jul 2026</span>
-              </div>
-              <p style={{ color: "#aaa", fontSize: "0.95rem", margin: "4px 0 10px 0" }}>
-                On-site Internship | AI & Relational Database Design
-              </p>
-              <ul style={{ color: "rgba(255,255,255,0.8)", fontSize: "0.95rem", paddingLeft: "1.2rem", margin: 0, lineHeight: 1.6 }}>
-                <li>Designed, tested, and refined prompts for AI applications, analyzing AI-generated responses to optimize query precision and relevance.</li>
-                <li>Developed backend logic and designed normalized relational database schemas using MySQL to support core business functionality.</li>
-                <li>Gained hands-on exposure to UI/UX design while aligning prompt outputs with project requirements.</li>
-              </ul>
-            </motion.div>
-          </div>
-        </motion.div>
-
-        {/* --- Education Section --- */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          style={{ marginTop: "3rem" }}
-        >
-          <h3
-            style={{
-              fontSize: "1.6rem",
-              marginBottom: "1.2rem",
-              background: "linear-gradient(90deg, var(--accent), var(--accent-2))",
-              WebkitBackgroundClip: "text",
-              color: "transparent",
-              display: "flex",
-              alignItems: "center",
-              gap: 10,
-            }}
-          >
-            <FaUniversity color="var(--accent)" /> Education
-          </h3>
-
-          <div style={{ display: "flex", flexDirection: "column", gap: "1.2rem" }}>
-            {/* Education Card 1 */}
-            <motion.div
-              whileHover={{ scale: 1.01, boxShadow: "0 0 25px rgba(0, 150, 255, 0.15)" }}
-              transition={{ duration: 0.3 }}
-              style={{
-                background: "rgba(255,255,255,0.03)",
-                borderRadius: "14px",
-                padding: "1.5rem 2rem",
-                border: "1px solid rgba(255,255,255,0.08)",
-                display: "flex",
-                alignItems: "center",
-                gap: "1.2rem",
-              }}
-            >
-              <FaUniversity size={38} color="var(--accent-2)" />
-              <div style={{ flex: 1 }}>
-                <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap" }}>
-                  <h4 style={{ color: "var(--accent-2)", marginBottom: "0.3rem", fontSize: "1.2rem" }}>
-                    B.E. in Computer Science and Engineering
-                  </h4>
-                  <span style={{ color: "var(--muted)", fontSize: "0.9rem" }}>Aug 2024 – Jun 2028 (Expected)</span>
-                </div>
-                <p style={{ color: "rgba(255,255,255,0.85)", margin: "2px 0" }}>
-                  <strong>Kongu Engineering College</strong> — Perundurai, Erode, Tamil Nadu
-                </p>
-                <p style={{ color: "var(--accent)", margin: "4px 0 0 0", fontWeight: 600 }}>
-                  CGPA: 8.12 (Pursuing)
-                </p>
-              </div>
-            </motion.div>
-
-            {/* Education Card 2 */}
-            <motion.div
-              whileHover={{ scale: 1.01, boxShadow: "0 0 25px rgba(0, 150, 255, 0.15)" }}
-              transition={{ duration: 0.3 }}
-              style={{
-                background: "rgba(255,255,255,0.03)",
-                borderRadius: "14px",
-                padding: "1.5rem 2rem",
-                border: "1px solid rgba(255,255,255,0.08)",
-                display: "flex",
-                alignItems: "center",
-                gap: "1.2rem",
-              }}
-            >
-              <FaGraduationCap size={38} color="var(--accent-2)" />
-              <div style={{ flex: 1 }}>
-                <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap" }}>
-                  <h4 style={{ color: "var(--accent-2)", marginBottom: "0.3rem", fontSize: "1.2rem" }}>
-                    Higher Secondary Education (Class XII)
-                  </h4>
-                  <span style={{ color: "var(--muted)", fontSize: "0.9rem" }}>Completed 2024</span>
-                </div>
-                <p style={{ color: "rgba(255,255,255,0.85)", margin: "2px 0" }}>
-                  <strong>Rasi International School</strong> — CBSE
-                </p>
-                <p style={{ color: "rgba(255,255,255,0.7)", margin: "4px 0 0 0" }}>
-                  Percentage: 80%
-                </p>
-              </div>
-            </motion.div>
-
-            {/* Education Card 3 */}
-            <motion.div
-              whileHover={{ scale: 1.01, boxShadow: "0 0 25px rgba(0, 150, 255, 0.15)" }}
-              transition={{ duration: 0.3 }}
-              style={{
-                background: "rgba(255,255,255,0.03)",
-                borderRadius: "14px",
-                padding: "1.5rem 2rem",
-                border: "1px solid rgba(255,255,255,0.08)",
-                display: "flex",
-                alignItems: "center",
-                gap: "1.2rem",
-              }}
-            >
-              <FaSchool size={36} color="var(--accent-2)" />
-              <div style={{ flex: 1 }}>
-                <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap" }}>
-                  <h4 style={{ color: "var(--accent-2)", marginBottom: "0.3rem", fontSize: "1.2rem" }}>
-                    Secondary Education (Class X)
-                  </h4>
-                  <span style={{ color: "var(--muted)", fontSize: "0.9rem" }}>Completed 2022</span>
-                </div>
-                <p style={{ color: "rgba(255,255,255,0.85)", margin: "2px 0" }}>
-                  <strong>CBSE Board</strong>
-                </p>
-                <p style={{ color: "rgba(255,255,255,0.7)", margin: "4px 0 0 0" }}>
-                  Percentage: 85%
-                </p>
-              </div>
-            </motion.div>
-          </div>
-        </motion.div>
-
-        {/* --- Leadership & Community Involvement --- */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          style={{ marginTop: "3rem" }}
-        >
-          <h3
-            style={{
-              fontSize: "1.6rem",
-              marginBottom: "1.2rem",
-              background: "linear-gradient(90deg, var(--accent), var(--accent-2))",
-              WebkitBackgroundClip: "text",
-              color: "transparent",
-              display: "flex",
-              alignItems: "center",
-              gap: 10,
-            }}
-          >
-            <FaUsers color="var(--accent)" /> Activities & Leadership
-          </h3>
-
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "1rem" }}>
-            {[
-              {
-                title: "SPOC, Innovation & Entrepreneurship Forum (IEF)",
-                desc: "Serving as Single Point of Contact, coordinating student entrepreneurship and innovation initiatives.",
-              },
-              {
-                title: "Open Source Lab & TNJUG Member",
-                desc: "Active participant in Tamil Nadu Java User Group meetups and Kongu Engineering College Open Source Lab workshops.",
-              },
-              {
-                title: "TNEBooks Open Source Contributor",
-                desc: "Collaborative contributor to educational resource digitisation and tools for Tamil Nadu school students.",
-              },
-              {
-                title: "Member, Computer Society of India (CSI)",
-                desc: "Engaging in professional computing forums, seminars, and peer-to-peer technical knowledge exchanges.",
-              },
-              {
-                title: "NSS Volunteer",
-                desc: "Volunteering with National Service Scheme (NSS) at Kongu Engineering College for community social outreach.",
-              },
-            ].map((act, i) => (
+            {INTERNSHIPS.map((intern) => (
               <motion.div
-                key={i}
+                key={intern.id}
+                whileHover={{ scale: 1.01, boxShadow: "0 0 25px rgba(0, 150, 255, 0.15)" }}
+                transition={{ duration: 0.25 }}
+                style={{
+                  background: "rgba(255,255,255,0.03)",
+                  borderRadius: "14px",
+                  padding: "1.5rem 1.8rem",
+                  border: "1px solid rgba(255,255,255,0.08)",
+                }}
+              >
+                <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 8 }}>
+                  <h4 style={{ color: "var(--accent-2)", fontSize: "1.18rem", margin: 0, fontWeight: 700 }}>
+                    {intern.role} — {intern.company}
+                  </h4>
+                  <span style={{ color: "var(--muted)", fontSize: "0.9rem" }}>
+                    {intern.duration} • {intern.status}
+                  </span>
+                </div>
+                <ul
+                  style={{
+                    color: "rgba(255,255,255,0.82)",
+                    fontSize: "0.95rem",
+                    paddingLeft: "1.2rem",
+                    margin: "10px 0 0 0",
+                    lineHeight: 1.65,
+                  }}
+                >
+                  {intern.bullets.map((b, i) => (
+                    <li key={i}>{b}</li>
+                  ))}
+                </ul>
+              </motion.div>
+            ))}
+          </div>
+        </motion.div>
+
+        {/* Education */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          style={{ marginTop: "2.8rem" }}
+        >
+          <h3
+            style={{
+              fontSize: "1.55rem",
+              marginBottom: "1.2rem",
+              background: "linear-gradient(90deg, var(--accent), var(--accent-2))",
+              WebkitBackgroundClip: "text",
+              color: "transparent",
+              display: "flex",
+              alignItems: "center",
+              gap: 10,
+            }}
+          >
+            <FaGraduationCap color="var(--accent)" /> Education
+          </h3>
+
+          {EDUCATION.map((edu) => (
+            <div
+              key={edu.institution}
+              style={{
+                background: "rgba(255,255,255,0.03)",
+                borderRadius: "14px",
+                padding: "1.5rem 1.8rem",
+                border: "1px solid rgba(255,255,255,0.08)",
+                display: "flex",
+                alignItems: "center",
+                gap: "1.2rem",
+                flexWrap: "wrap",
+              }}
+            >
+              <FaUniversity size={36} color="var(--accent-2)" />
+              <div style={{ flex: 1 }}>
+                <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 8 }}>
+                  <h4 style={{ color: "var(--accent-2)", margin: 0, fontSize: "1.18rem" }}>
+                    {edu.degree}
+                  </h4>
+                  <span style={{ color: "var(--muted)", fontSize: "0.9rem" }}>{edu.graduation}</span>
+                </div>
+                <p style={{ color: "rgba(255,255,255,0.88)", margin: "4px 0" }}>
+                  <strong>{edu.institution}</strong>
+                </p>
+                <p style={{ color: "#38bdf8", margin: 0, fontWeight: 600 }}>CGPA: {edu.cgpa}</p>
+              </div>
+            </div>
+          ))}
+        </motion.div>
+
+        {/* Open Source & Leadership */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          style={{ marginTop: "2.8rem" }}
+        >
+          <h3
+            style={{
+              fontSize: "1.55rem",
+              marginBottom: "1.2rem",
+              background: "linear-gradient(90deg, var(--accent), var(--accent-2))",
+              WebkitBackgroundClip: "text",
+              color: "transparent",
+              display: "flex",
+              alignItems: "center",
+              gap: 10,
+            }}
+          >
+            <FaUsers color="var(--accent)" /> Open Source &amp; Leadership
+          </h3>
+
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "1rem" }}>
+            {COMMUNITY_AND_LEADERSHIP.map((act) => (
+              <motion.div
+                key={act.title}
                 whileHover={{ y: -3, borderColor: "var(--accent)" }}
                 style={{
                   background: "rgba(255,255,255,0.02)",
@@ -342,8 +250,13 @@ const AboutMe = () => {
                   border: "1px solid rgba(255,255,255,0.06)",
                 }}
               >
-                <h5 style={{ margin: "0 0 6px 0", color: "#60a5fa", fontSize: "1rem" }}>{act.title}</h5>
-                <p style={{ margin: 0, color: "rgba(255,255,255,0.7)", fontSize: "0.9rem", lineHeight: 1.5 }}>{act.desc}</p>
+                <div style={{ fontSize: "0.75rem", color: "#38bdf8", fontWeight: 700, textTransform: "uppercase" }}>
+                  {act.role}
+                </div>
+                <h5 style={{ margin: "4px 0 6px 0", color: "#fff", fontSize: "1rem" }}>{act.title}</h5>
+                <p style={{ margin: 0, color: "rgba(255,255,255,0.75)", fontSize: "0.9rem", lineHeight: 1.5 }}>
+                  {act.description}
+                </p>
               </motion.div>
             ))}
           </div>

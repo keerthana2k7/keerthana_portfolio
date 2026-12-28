@@ -1,47 +1,27 @@
 import React, { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
+import { SKILL_CATEGORIES } from "../data/portfolioData";
 import "./Skills.css";
 
-const SKILLS = [
+const ORB_SKILLS = [
   { name: "Java", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" },
   { name: "Python", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" },
   { name: "C++", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" },
   { name: "C", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg" },
-  { name: "MySQL", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" },
   { name: "JavaScript", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" },
+  { name: "Spring", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg" },
+  { name: "Flask", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flask/flask-original.svg" },
   { name: "React", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" },
   { name: "HTML5", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" },
   { name: "CSS3", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" },
-  { name: "Git", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" },
-  { name: "Spring", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg" },
-  { name: "Docker", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" },
   { name: "Bootstrap", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg" },
-  { name: "TypeScript", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" },
-];
-
-const ROWS = [
-  [
-    { title: "Languages", items: ["Java (Core & Advanced)", "C++", "C", "Python", "JavaScript", "SQL"] },
-    { title: "Backend & Databases", items: ["REST APIs", "FastAPI", "Spring Boot", "JDBC", "MySQL", "Relational Database Design", "DBeaver"] },
-    { title: "Frontend & UI", items: ["React.js", "TypeScript", "HTML5", "CSS3", "Bootstrap", "Responsive UI"] },
-    { title: "AI/ML & Core CS", items: ["Machine Learning (Scikit-Learn)", "Predictive Modeling", "Data Structures & Algorithms (DSA)", "OOP", "Git & GitHub", "Docker Basics"] },
-  ],
-  [
-    {
-      title: "Core Engineering Strengths",
-      items: [
-        "Backend Architecture & Modularity",
-        "Algorithmic Problem Solving",
-        "Relational Schema Normalization",
-        "Open Source Contribution (TNEBooks & TNJUG)",
-        "System Reliability & Testing",
-      ],
-    },
-    {
-      title: "Professional Attributes",
-      items: ["Analytical Thinking", "Collaborative Teamwork", "Adaptability", "Fast Learner", "Engineering Communication"],
-    },
-  ],
+  { name: "MySQL", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" },
+  { name: "PostgreSQL", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" },
+  { name: "SQLite", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sqlite/sqlite-original.svg" },
+  { name: "AWS", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg" },
+  { name: "Docker", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" },
+  { name: "Git", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" },
+  { name: "Maven", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/maven/maven-original.svg" },
 ];
 
 export default function Skills() {
@@ -58,15 +38,15 @@ export default function Skills() {
       placed.some((p) => {
         const dx = p.x - x;
         const dy = p.y - y;
-        return Math.sqrt(dx * dx + dy * dy) < p.size / 2 + size / 2 + 40;
+        return Math.sqrt(dx * dx + dy * dy) < p.size / 2 + size / 2 + 24;
       });
 
     circles.forEach((circle) => {
-      const size = circle.offsetWidth;
+      const size = circle.offsetWidth || 88;
       let x, y, tries = 0;
       do {
-        x = Math.random() * (rect.width - size - 20);
-        y = Math.random() * (rect.height - size - 20);
+        x = Math.random() * Math.max(10, rect.width - size - 20);
+        y = Math.random() * Math.max(10, rect.height - size - 20);
         tries++;
       } while (isOverlapping(x, y, size) && tries < 150);
 
@@ -74,8 +54,8 @@ export default function Skills() {
       circle.style.left = `${x}px`;
       circle.style.top = `${y}px`;
 
-      const dx = (Math.random() - 0.5) * 100;
-      const dy = (Math.random() - 0.5) * 100;
+      const dx = (Math.random() - 0.5) * 60;
+      const dy = (Math.random() - 0.5) * 60;
       circle.animate(
         [{ transform: "translate(0, 0)" }, { transform: `translate(${dx}px, ${dy}px)` }],
         {
@@ -89,88 +69,79 @@ export default function Skills() {
   }, []);
 
   return (
-    <section className="skills-container" id="skills">
-      {/* Header */}
+    <section className="skills-container container" id="skills">
       <motion.div
         className="skills-header"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1 }}
+        transition={{ duration: 0.7 }}
       >
-        <h2 className="text-5xl text-cyan-400 font-semibold mb-3">My Skills</h2>
-        <div className="w-28 h-[2px] bg-cyan-400 mx-auto mb-6"></div>
-        <p className="text-gray-400 text-lg max-w-xl mx-auto">
-          ✨ Technical expertise blended with creativity — explore my core competencies below.
+        <h2 style={{ fontSize: "2rem", color: "#38bdf8", marginBottom: 6 }}>Technical Skills</h2>
+        <div className="underline"></div>
+        <p style={{ color: "#94a3b8", fontSize: "0.98rem" }}>
+          Core technologies, frameworks, cloud services, and computer science fundamentals.
         </p>
       </motion.div>
 
-      {/* Floating Orbs with page-load + hover highlight animation */}
       <motion.div
-        className="skills-stage relative mx-auto mb-20"
+        className="skills-stage relative mx-auto mb-12"
         ref={stageRef}
-        initial={{ opacity: 0, scale: 0.9 }}
+        initial={{ opacity: 0, scale: 0.96 }}
         whileInView={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 1.2, ease: "easeOut" }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8, ease: "easeOut" }}
         style={{
           width: "100%",
-          height: "550px",
-          borderRadius: "25px",
+          height: "420px",
+          borderRadius: "20px",
           background: "radial-gradient(circle at 50% 50%, #0a0a0a, #101010)",
           overflow: "hidden",
-          boxShadow: "inset 0 0 60px rgba(0,255,255,0.07)",
+          boxShadow: "inset 0 0 60px rgba(0,255,255,0.06)",
           position: "relative",
         }}
       >
-        {SKILLS.map((s, i) => (
+        {ORB_SKILLS.map((s, i) => (
           <motion.div
             key={s.name}
             className="skill-circle"
             initial={{ opacity: 0, scale: 0 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: i * 0.08, duration: 0.6, ease: "easeOut" }}
+            transition={{ delay: i * 0.04, duration: 0.5, ease: "easeOut" }}
             whileHover={{
-              scale: 1.3,
-              boxShadow: "0 0 35px 10px rgba(0,255,255,0.6)",
-              background: "rgba(0,255,255,0.12)",
+              scale: 1.2,
+              boxShadow: "0 0 28px 6px rgba(56,189,248,0.45)",
+              background: "rgba(56,189,248,0.12)",
             }}
             style={{
-              width: "110px",
-              height: "110px",
+              width: "88px",
+              height: "88px",
               borderRadius: "50%",
               position: "absolute",
               display: "flex",
               flexDirection: "column",
               justifyContent: "center",
               alignItems: "center",
-              background: "rgba(0,255,255,0.06)",
-              border: "1px solid rgba(0,255,255,0.25)",
+              background: "rgba(56,189,248,0.06)",
+              border: "1px solid rgba(56,189,248,0.22)",
               backdropFilter: "blur(8px)",
-              cursor: "pointer",
-              transition: "box-shadow 0.4s ease, background 0.4s ease",
             }}
           >
-            <motion.img
+            <img
               src={s.logo}
               alt={s.name}
               style={{
-                width: "50px",
-                height: "50px",
+                width: "36px",
+                height: "36px",
                 objectFit: "contain",
-                filter: "drop-shadow(0 0 8px rgba(0,255,255,0.4)) brightness(1.2)",
-                marginBottom: "5px",
-              }}
-              whileHover={{
-                filter: "drop-shadow(0 0 12px rgba(0,255,255,0.9)) brightness(1.6)",
-                rotate: [0, 6, -6, 0],
-                transition: { duration: 0.5 },
+                filter: "brightness(1.15)",
+                marginBottom: "4px",
               }}
             />
             <span
               style={{
-                color: "rgba(180,255,255,0.9)",
-                fontSize: "13px",
+                color: "rgba(224,242,254,0.92)",
+                fontSize: "10.5px",
                 fontWeight: 500,
-                letterSpacing: "0.3px",
               }}
             >
               {s.name}
@@ -179,33 +150,31 @@ export default function Skills() {
         ))}
       </motion.div>
 
-      {/* Skills Table (Text Section) */}
-      <div className="skills-table">
-        {ROWS.map((row, rowIndex) => (
-          <div key={rowIndex} className="skills-row">
-            {row.map((col, colIndex) => (
-              <motion.div
-                key={col.title}
-                className="skill-box"
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                whileHover={{ scale: 1.05 }}
-                transition={{
-                  duration: 0.6,
-                  delay: (rowIndex + colIndex) * 0.1,
-                }}
-              >
-                <h3>{col.title}</h3>
-                <ul>
-                  {col.items.map((item, i) => (
-                    <motion.li key={i} whileHover={{ x: 6, color: "#00ffc8" }}>
-                      {item}
-                    </motion.li>
-                  ))}
-                </ul>
-              </motion.div>
-            ))}
-          </div>
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
+          gap: 18,
+          marginTop: 28,
+        }}
+      >
+        {SKILL_CATEGORIES.map((col, idx) => (
+          <motion.div
+            key={col.title}
+            className="skill-box"
+            style={{ width: "100%" }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.45, delay: idx * 0.05 }}
+          >
+            <h3 style={{ color: "#38bdf8", marginTop: 0 }}>{col.title}</h3>
+            <ul style={{ margin: 0, paddingLeft: 18, color: "#cbd5e1", lineHeight: 1.7 }}>
+              {col.items.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </motion.div>
         ))}
       </div>
     </section>

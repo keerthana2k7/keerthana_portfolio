@@ -8,7 +8,7 @@ export default function Blog() {
     {
       id: 1,
       title: "Why Robust Backend Systems Matter",
-      text: "From eliminating peak-hour cafeteria wait times in the Smart Canteen platform to working with production Java modules at Zoho Corporation, I've learned that clean OOP abstractions, solid concurrency handling, and normalized database schemas are the silent backbone of every reliable software experience.",
+      text: "From building time-slot meal ordering in the Smart Canteen System to reviewing and debugging Java codebases during my completed internship at Zoho Corporation, I learned that clean OOP abstractions and well-normalized relational schemas are the backbone of reliable software.",
     },
     {
       id: 2,
