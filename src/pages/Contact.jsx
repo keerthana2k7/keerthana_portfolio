@@ -23,18 +23,45 @@ export default function Contact() {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
+  const isPlaceholder = (value) => {
+    if (!value || typeof value !== "string") return true;
+    const normalized = value.trim().toLowerCase();
+    return (
+      !normalized ||
+      normalized === "your_key" ||
+      normalized.startsWith("your_emailjs_") ||
+      normalized.includes("placeholder")
+    );
+  };
+
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    if (!form.name || !form.contact || !form.subject || !form.message) {
+    const name = form.name.trim();
+    const contact = form.contact.trim();
+    const subject = form.subject.trim();
+    const message = form.message.trim();
+
+    if (!name || !contact || !subject || !message) {
       setStatus("⚠️ Please fill in all fields.");
       return;
     }
 
-    const emailPattern = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
-    const isEmail = emailPattern.test(form.contact);
-    if (!isEmail && isNaN(form.contact)) {
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const phonePattern = /^\+?[\d\s\-()]{7,20}$/;
+    const isEmail = emailPattern.test(contact);
+    const isPhone = phonePattern.test(contact);
+    if (!isEmail && !isPhone) {
       setStatus("⚠️ Please enter a valid email or phone number.");
+      return;
+    }
+
+    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+
+    if (isPlaceholder(serviceId) || isPlaceholder(templateId) || isPlaceholder(publicKey)) {
+      setStatus("⚠️ Contact service is not configured. Please reach out via email or LinkedIn.");
       return;
     }
 
@@ -42,23 +69,22 @@ export default function Contact() {
 
     emailjs
       .send(
-        import.meta.env.VITE_EMAILJS_SERVICE_ID,
-        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+        serviceId,
+        templateId,
         {
-          from_name: form.name,
-          contact_info: form.contact,
-          subject: form.subject,
-          message: form.message,
+          from_name: name,
+          contact_info: contact,
+          subject,
+          message,
         },
-        import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+        publicKey
       )
       .then(
         () => {
           setStatus("✅ Message sent successfully!");
           setForm({ name: "", contact: "", subject: "", message: "" });
         },
-        (error) => {
-          console.error("FAILED...", error);
+        () => {
           setStatus("❌ Failed to send. Try again later.");
         }
       );

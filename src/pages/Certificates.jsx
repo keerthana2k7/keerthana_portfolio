@@ -364,7 +364,7 @@ export default function Certificates() {
                       <a
                         href={item.link}
                         target="_blank"
-                        rel="noreferrer"
+                        rel="noopener noreferrer"
                         style={{
                           display: "flex",
                           alignItems: "center",

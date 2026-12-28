@@ -141,7 +141,7 @@ export default function Projects() {
                   <motion.a
                     href={p.code}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="btn"
                     whileHover={{ scale: 1.08 }}
                     style={{
@@ -162,7 +162,7 @@ export default function Projects() {
                   <motion.a
                     href={p.live}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="btn"
                     whileHover={{ scale: 1.08 }}
                     style={{

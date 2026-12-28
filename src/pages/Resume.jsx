@@ -316,7 +316,7 @@ export default function Resume() {
               key={site.name}
               href={site.link}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               whileHover={{ scale: 1.08, color: "#00b4ff" }}
               style={{
                 color: "#94a3b8",

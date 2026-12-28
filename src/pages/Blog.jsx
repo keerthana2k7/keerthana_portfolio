@@ -29,9 +29,18 @@ export default function Blog() {
 
   const [posts, setPosts] = useState([]);
 
+  const readStorageObject = (key) => {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(key) || "{}");
+      return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
+    } catch {
+      return {};
+    }
+  };
+
   useEffect(() => {
-    const savedVotes = JSON.parse(localStorage.getItem("kr_blog_votes") || "{}");
-    const votedByUser = JSON.parse(localStorage.getItem("kr_blog_voted") || "{}");
+    const savedVotes = readStorageObject("kr_blog_votes");
+    const votedByUser = readStorageObject("kr_blog_voted");
     const withVotes = defaultPosts.map((p) => ({
       ...p,
       agree: savedVotes[p.id]?.agree || 0,
@@ -42,7 +51,7 @@ export default function Blog() {
   }, []);
 
   function vote(id, type) {
-    const votedByUser = JSON.parse(localStorage.getItem("kr_blog_voted") || "{}");
+    const votedByUser = readStorageObject("kr_blog_voted");
     if (votedByUser[id]) return;
 
     const next = posts.map((p) =>
