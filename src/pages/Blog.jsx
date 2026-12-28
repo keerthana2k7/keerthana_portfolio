@@ -1,153 +1,74 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ThumbsUp, ThumbsDown } from "lucide-react";
-import "./blog.css";
+import { ArrowRight } from "lucide-react";
+import { BLOG_CATEGORIES, BLOG_POSTS } from "../data/portfolioData";
 
 export default function Blog() {
-  const defaultPosts = [
-    {
-      id: 1,
-      title: "Why Robust Backend Systems Matter",
-      text: "From building time-slot meal ordering in the Smart Canteen System to reviewing and debugging Java codebases during my completed internship at Zoho Corporation, I learned that clean OOP abstractions and well-normalized relational schemas are the backbone of reliable software.",
-    },
-    {
-      id: 2,
-      title: "The Power of Open Source & Giving Back",
-      text: "Contributing to TNEBooks educational initiatives and engaging with the Tamil Nadu Java User Group (TNJUG) taught me that software thrives through collaboration. Standardizing resources for Tamil Nadu students reminded me why building technology for social impact is so deeply rewarding.",
-    },
-    {
-      id: 3,
-      title: "Algorithmic Thinking as a Problem-Solving Discipline",
-      text: "Mastering Data Structures and Algorithms isn't just about LeetCode milestones — it shapes how you think under complexity. Structuring clean state transitions and optimizing time-space trade-offs turns chaotic problems into modular, elegant logic.",
-    },
-    {
-      id: 4,
-      title: "Sprint Lessons from Hackathons to Production",
-      text: "Competing as a Smart India Hackathon (SIH 2025) Pre-Finalist out of 1,000+ national teams showed me the value of rapid prototyping, decisive teamwork, and building software that directly solves community and governance challenges.",
-    },
-  ];
+  const [category, setCategory] = useState("All");
 
-  const [posts, setPosts] = useState([]);
-
-  const readStorageObject = (key) => {
-    try {
-      const parsed = JSON.parse(localStorage.getItem(key) || "{}");
-      return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
-    } catch {
-      return {};
-    }
-  };
-
-  useEffect(() => {
-    const savedVotes = readStorageObject("kr_blog_votes");
-    const votedByUser = readStorageObject("kr_blog_voted");
-    const withVotes = defaultPosts.map((p) => ({
-      ...p,
-      agree: savedVotes[p.id]?.agree || 0,
-      disagree: savedVotes[p.id]?.disagree || 0,
-      userVote: votedByUser[p.id] || null,
-    }));
-    setPosts(withVotes);
-  }, []);
-
-  function vote(id, type) {
-    const votedByUser = readStorageObject("kr_blog_voted");
-    if (votedByUser[id]) return;
-
-    const next = posts.map((p) =>
-      p.id === id ? { ...p, [type]: p[type] + 1, userVote: type } : p
-    );
-    setPosts(next);
-
-    const votes = Object.fromEntries(
-      next.map((p) => [p.id, { agree: p.agree, disagree: p.disagree }])
-    );
-    localStorage.setItem("kr_blog_votes", JSON.stringify(votes));
-    localStorage.setItem(
-      "kr_blog_voted",
-      JSON.stringify({ ...votedByUser, [id]: type })
-    );
-  }
+  const filtered =
+    category === "All"
+      ? BLOG_POSTS
+      : BLOG_POSTS.filter((post) => post.category === category);
 
   return (
-    <motion.section
-      className="blog-section"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.6 }}
+    <motion.div
+      className="page-container"
+      initial={{ opacity: 0, y: 14 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.45 }}
     >
-      <motion.h2
-        className="blog-title"
-        initial={{ y: -15, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.6 }}
-      >
-        📝 My Blog
-      </motion.h2>
-      <p className="blog-sub">
-        Personal thoughts, experiences, and reflections — feel free to react!
-      </p>
+      <header className="page-header">
+        <span className="page-eyebrow">Reflections &amp; Notes</span>
+        <h1 className="page-title">Blog</h1>
+        <p className="page-subtitle">
+          Engineering notes and reflections from projects, internships, hackathons, and developer community work.
+        </p>
+      </header>
 
-      <div className="blog-grid">
-        {posts.map((p, idx) => (
-          <motion.div
-            key={p.id}
-            className="blog-post"
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: idx * 0.15 }}
-            whileHover={{
-              scale: 1.02,
-              boxShadow: "0 0 20px rgba(255,255,255,0.1)",
-            }}
+      <div className="filter-bar" role="tablist" aria-label="Filter articles by category">
+        {BLOG_CATEGORIES.map((cat) => (
+          <button
+            key={cat}
+            type="button"
+            role="tab"
+            aria-selected={category === cat}
+            className={`filter-btn${category === cat ? " active" : ""}`}
+            onClick={() => setCategory(cat)}
           >
-            <h3 className="post-title">{p.title}</h3>
-            <p className="post-text">{p.text}</p>
-
-            <div className="vote-container">
-              <motion.button
-                onClick={() => vote(p.id, "agree")}
-                disabled={!!p.userVote}
-                whileTap={{ scale: 0.85 }}
-                whileHover={{ scale: 1.15 }}
-                className={`vote-btn-circle agree ${
-                  p.userVote === "agree" ? "active" : ""
-                }`}
-              >
-                <ThumbsUp size={20} />
-                <motion.span
-                  key={p.agree}
-                  initial={{ opacity: 0, y: -4 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="vote-count"
-                >
-                  {p.agree}
-                </motion.span>
-              </motion.button>
-
-              <motion.button
-                onClick={() => vote(p.id, "disagree")}
-                disabled={!!p.userVote}
-                whileTap={{ scale: 0.85 }}
-                whileHover={{ scale: 1.15 }}
-                className={`vote-btn-circle disagree ${
-                  p.userVote === "disagree" ? "active" : ""
-                }`}
-              >
-                <ThumbsDown size={20} />
-                <motion.span
-                  key={p.disagree}
-                  initial={{ opacity: 0, y: -4 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="vote-count"
-                >
-                  {p.disagree}
-                </motion.span>
-              </motion.button>
-            </div>
-          </motion.div>
+            {cat}
+          </button>
         ))}
       </div>
-    </motion.section>
+
+      <div className="grid-2">
+        {filtered.map((post) => (
+          <article
+            key={post.slug}
+            className="surface-card surface-card-interactive"
+            style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", gap: 16 }}
+          >
+            <div>
+              <span className="status-badge sky" style={{ marginBottom: 10 }}>
+                {post.category}
+              </span>
+              <h2 style={{ margin: "0 0 8px 0", fontSize: "1.25rem", color: "#f8fafc" }}>
+                {post.title}
+              </h2>
+              <p style={{ margin: 0, color: "var(--text-secondary)", fontSize: "0.94rem" }}>
+                {post.excerpt}
+              </p>
+            </div>
+            <Link
+              to={`/blog/${post.slug}`}
+              style={{ display: "inline-flex", alignItems: "center", gap: 5, fontSize: "0.88rem", fontWeight: 600 }}
+            >
+              Read article <ArrowRight size={14} />
+            </Link>
+          </article>
+        ))}
+      </div>
+    </motion.div>
   );
 }

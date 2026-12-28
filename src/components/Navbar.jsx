@@ -1,228 +1,193 @@
-import React, { useState, useEffect, useRef } from "react";
-import { NavLink } from "react-router-dom";
-import { motion, AnimatePresence } from "framer-motion";
+import React, { useEffect, useRef, useState } from "react";
+import { NavLink, useLocation } from "react-router-dom";
+import { AnimatePresence, motion } from "framer-motion";
+import { ChevronDown, Linkedin, Menu, X } from "lucide-react";
+import { PROFILE } from "../data/portfolioData";
 
-const links = [
+const PRIMARY_LINKS = [
   { label: "Home", to: "/" },
+  { label: "Experience", to: "/experience" },
   { label: "Projects", to: "/projects" },
   { label: "Skills", to: "/skills" },
-  { label: "Certifications", to: "/certificates" },
-  { label: "Blog", to: "/blog" },
-  { label: "Resume", to: "/resume" },
-  { label: "About Me", to: "/about" },
-  { label: "Contact", to: "/contact" },
+  { label: "Community", to: "/community" },
+  { label: "Honors", to: "/honors" },
 ];
 
-export default function Navbar() {
-  const [isOpen, setIsOpen] = useState(false);
-  const [showButton, setShowButton] = useState(false);
-  const navRef = useRef(null);
-  const linksRef = useRef(null);
+const MORE_LINKS = [
+  { label: "Certifications", to: "/certifications" },
+  { label: "Education", to: "/education" },
+  { label: "Blog", to: "/blog" },
+  { label: "About Me", to: "/about" },
+  { label: "Resume", to: "/resume" },
+];
 
-  // Check if links overflow nav width (to show hamburger)
-  const checkOverflow = () => {
-    if (!navRef.current || !linksRef.current) return;
-    setShowButton(linksRef.current.scrollWidth > navRef.current.offsetWidth);
-  };
+const ALL_LINKS = [...PRIMARY_LINKS, ...MORE_LINKS];
+
+export default function Navbar() {
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const dropdownRef = useRef(null);
+  const location = useLocation();
+
+  const isMoreActive = MORE_LINKS.some(
+    (l) => location.pathname === l.to || location.pathname.startsWith(`${l.to}/`)
+  );
 
   useEffect(() => {
-    checkOverflow();
-    window.addEventListener("resize", checkOverflow);
-    return () => window.removeEventListener("resize", checkOverflow);
+    setMobileOpen(false);
+    setDropdownOpen(false);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    const onDocClick = (e) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
+        setDropdownOpen(false);
+      }
+    };
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") {
+        setDropdownOpen(false);
+        setMobileOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", onDocClick);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", onDocClick);
+      document.removeEventListener("keydown", onKeyDown);
+    };
   }, []);
 
   return (
-    <>
-      {/* --- Navbar --- */}
-      <nav
-        ref={navRef}
-        aria-label="Primary Navigation"
-        style={{
-          position: "sticky",
-          top: 0,
-          zIndex: 100,
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          padding: "1rem 2rem",
-          borderBottom: "1px solid rgba(255,255,255,0.1)",
-          background: "rgba(0,0,0,0.6)",
-          backdropFilter: "blur(10px)",
-          fontFamily: "inherit",
-        }}
-      >
-        {/* Logo */}
-        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-          <motion.div
-            className="logo"
-            initial={{ scale: 0 }}
-            animate={{ scale: 1 }}
-            transition={{ type: "spring", stiffness: 200 }}
-            style={{
-              fontWeight: "bold",
-              fontSize: "1.4rem",
-              color: "var(--accent)",
-            }}
-          >
-            KR
-          </motion.div>
-          <div style={{ display: "flex", flexDirection: "column" }}>
-            <h1 style={{ margin: 0, fontSize: 14 }}>Keerthana R</h1>
-            <div style={{ fontSize: 12, color: "var(--muted)" }}>
-              AWS SAA-C03 • Java &amp; Full-Stack
-            </div>
-          </div>
-        </div>
+    <header className="site-header">
+      <nav className="site-nav" aria-label="Primary Navigation">
+        <NavLink to="/" className="brand-link" aria-label="Keerthana R Home">
+          <span className="brand-mark">{PROFILE.initials}</span>
+          <span className="brand-text">
+            <span className="brand-name">{PROFILE.name}</span>
+            <span className="brand-sub">{PROFILE.shortRole}</span>
+          </span>
+        </NavLink>
 
-        {/* Desktop links */}
-        <div
-          ref={linksRef}
-          style={{
-            display: showButton ? "none" : "flex",
-            justifyContent: "center",
-            gap: "2rem",
-            alignItems: "center",
-            flexGrow: 1,
-          }}
-        >
-          {links.map((l) => (
+        {/* Desktop Links */}
+        <div className="nav-desktop">
+          {PRIMARY_LINKS.map((l) => (
             <NavLink
               key={l.to}
               to={l.to}
-              end
-              style={{
-                position: "relative",
-                fontSize: "0.95rem",
-                textDecoration: "none",
-                color: "white",
-                fontWeight: 500,
-              }}
+              end={l.to === "/"}
+              className={({ isActive }) => `nav-link${isActive ? " active" : ""}`}
             >
-              {({ isActive }) => (
-                <motion.div
-                  whileHover={{
-                    scale: 1.1,
-                    color: "var(--accent)",
-                    textShadow: "0 0 8px var(--accent)",
-                  }}
-                  transition={{ duration: 0.3 }}
-                  style={{
-                    display: "flex",
-                    flexDirection: "column",
-                    alignItems: "center",
-                  }}
-                >
-                  <motion.span
-                    animate={{ color: isActive ? "var(--accent)" : "white" }}
-                    transition={{ duration: 0.3 }}
-                  >
-                    {l.label}
-                  </motion.span>
-                  {isActive && (
-                    <motion.div
-                      layoutId="underline"
-                      initial={{ opacity: 0, y: 5 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.3 }}
-                      style={{
-                        width: "70%",
-                        height: "2px",
-                        marginTop: "4px",
-                        borderRadius: "1px",
-                        backgroundColor: "var(--accent)",
-                        boxShadow: "0 0 6px var(--accent)",
-                      }}
-                    />
-                  )}
-                </motion.div>
-              )}
+              {l.label}
             </NavLink>
           ))}
+
+          <div className="nav-dropdown" ref={dropdownRef}>
+            <button
+              type="button"
+              className={`nav-dropdown-trigger${isMoreActive ? " active" : ""}`}
+              aria-expanded={dropdownOpen}
+              aria-haspopup="menu"
+              onClick={() => setDropdownOpen((v) => !v)}
+            >
+              More <ChevronDown size={15} />
+            </button>
+            <AnimatePresence>
+              {dropdownOpen && (
+                <motion.div
+                  className="nav-dropdown-menu"
+                  role="menu"
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 6 }}
+                  transition={{ duration: 0.16 }}
+                >
+                  {MORE_LINKS.map((l) => (
+                    <NavLink
+                      key={l.to}
+                      to={l.to}
+                      role="menuitem"
+                      className={({ isActive }) =>
+                        `nav-dropdown-item${isActive ? " active" : ""}`
+                      }
+                    >
+                      {l.label}
+                    </NavLink>
+                  ))}
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
         </div>
 
-        {/* Hamburger */}
-        {showButton && (
-          <div className="mobile-btn">
-            <button
-              aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
-              aria-expanded={isOpen}
-              style={{
-                background: "none",
-                border: "none",
-                color: "#fff",
-                fontSize: "1.8rem",
-                cursor: "pointer",
-                zIndex: 10000,
-              }}
-              onClick={() => setIsOpen(!isOpen)}
-            >
-              {isOpen ? "✕" : "☰"}
-            </button>
-          </div>
-        )}
+        <div className="nav-actions">
+          <a
+            href={PROFILE.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-linkedin"
+          >
+            <Linkedin size={15} /> Connect on LinkedIn
+          </a>
+          <button
+            type="button"
+            className="mobile-menu-toggle"
+            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={mobileOpen}
+            onClick={() => setMobileOpen((v) => !v)}
+          >
+            {mobileOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
+        </div>
       </nav>
 
-      {/* --- Mobile Dropdown Menu --- */}
+      {/* Mobile Drawer */}
       <AnimatePresence>
-        {isOpen && showButton && (
+        {mobileOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -15 }}
+            className="mobile-drawer"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile Navigation"
+            initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -15 }}
-            style={{
-              position: "fixed",
-              top: 0,
-              left: 0,
-              width: "100%",
-              height: "100vh",
-              background: "rgba(0,0,0,0.95)",
-              backdropFilter: "blur(12px)",
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              paddingTop: "4rem",
-              overflowY: "auto",
-              zIndex: 9999,
-            }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.2 }}
           >
-            <button
-              aria-label="Close navigation menu"
-              style={{
-                position: "absolute",
-                top: "1rem",
-                right: "1rem",
-                fontSize: "2rem",
-                color: "#fff",
-                background: "none",
-                border: "none",
-                cursor: "pointer",
-              }}
-              onClick={() => setIsOpen(false)}
-            >
-              ✕
-            </button>
-
-            {links.map((l) => (
+            <div className="mobile-drawer-header">
+              <span className="brand-name">{PROFILE.name}</span>
+              <button
+                type="button"
+                className="mobile-menu-toggle"
+                style={{ display: "inline-flex" }}
+                aria-label="Close navigation menu"
+                onClick={() => setMobileOpen(false)}
+              >
+                <X size={20} />
+              </button>
+            </div>
+            {ALL_LINKS.map((l) => (
               <NavLink
                 key={l.to}
                 to={l.to}
-                onClick={() => setIsOpen(false)}
-                style={{
-                  color: "#fff",
-                  textDecoration: "none",
-                  padding: "1rem 0",
-                  width: "100%",
-                  textAlign: "center",
-                  fontSize: 16,
-                  borderBottom: "1px solid rgba(255,255,255,0.05)",
-                }}
+                end={l.to === "/"}
+                className={({ isActive }) => `mobile-nav-link${isActive ? " active" : ""}`}
               >
                 {l.label}
               </NavLink>
             ))}
+            <a
+              href={PROFILE.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-linkedin"
+              style={{ marginTop: 14, width: "100%", padding: "12px 16px" }}
+            >
+              <Linkedin size={16} /> Connect on LinkedIn
+            </a>
           </motion.div>
         )}
       </AnimatePresence>
-    </>
+    </header>
   );
 }
