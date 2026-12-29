@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://keerthana-rajendran.vercel.app/sitemap.xml

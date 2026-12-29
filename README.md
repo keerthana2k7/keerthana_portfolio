@@ -65,5 +65,6 @@ npm run preview
 
 Direct inquiries are handled exclusively through LinkedIn:
 
+- **Live Portfolio:** [keerthana-rajendran.vercel.app](https://keerthana-rajendran.vercel.app)
 - **LinkedIn:** [linkedin.com/in/keerthana-rajendran357](https://www.linkedin.com/in/keerthana-rajendran357/)
 - **GitHub:** [github.com/keerthana2k7](https://github.com/keerthana2k7)
