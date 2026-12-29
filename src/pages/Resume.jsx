@@ -25,14 +25,14 @@ export default function Resume() {
         </p>
         <div className="hero-actions" style={{ marginTop: 20 }}>
           <a
-            href="./resume.pdf"
+            href="/resume.pdf"
             download="Keerthana_R_Resume.pdf"
             className="btn btn-primary"
           >
             <Download size={16} /> Download PDF
           </a>
           <a
-            href="./resume.pdf"
+            href="/resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
             className="btn btn-secondary"
@@ -84,7 +84,7 @@ export default function Resume() {
       </div>
 
       <iframe
-        src="./resume.pdf"
+        src="/resume.pdf"
         title="Keerthana R Resume"
         className="pdf-frame"
       />

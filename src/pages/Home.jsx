@@ -80,7 +80,7 @@ export default function Home() {
               View Projects <ArrowRight size={16} />
             </Link>
             <a
-              href="./resume.pdf"
+              href="/resume.pdf"
               download="Keerthana_R_Resume.pdf"
               className="btn btn-secondary"
             >
