@@ -34,7 +34,7 @@ export default function Experience() {
               }}
             >
               <div>
-                <h2 style={{ margin: "0 0 4px 0", fontSize: "1.35rem", color: "#f8fafc" }}>
+                <h2 className="card-title" style={{ fontSize: "1.35rem", marginBottom: 4 }}>
                   {exp.role}
                 </h2>
                 <div
@@ -68,7 +68,7 @@ export default function Experience() {
 
             <div style={{ display: "grid", gap: 16 }}>
               <div>
-                <h3 style={{ margin: "0 0 6px 0", fontSize: "0.95rem", color: "#f8fafc" }}>
+                <h3 style={{ margin: "0 0 6px 0", fontSize: "0.95rem", color: "var(--text)" }}>
                   Responsibilities
                 </h3>
                 <ul style={{ margin: 0, paddingLeft: 20, color: "var(--text-secondary)" }}>
@@ -79,7 +79,7 @@ export default function Experience() {
               </div>
 
               <div>
-                <h3 style={{ margin: "0 0 6px 0", fontSize: "0.95rem", color: "#f8fafc" }}>
+                <h3 style={{ margin: "0 0 6px 0", fontSize: "0.95rem", color: "var(--text)" }}>
                   Contributions &amp; Outcomes
                 </h3>
                 <ul style={{ margin: 0, paddingLeft: 20, color: "var(--text-secondary)" }}>

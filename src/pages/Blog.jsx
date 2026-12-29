@@ -53,7 +53,7 @@ export default function Blog() {
               <span className="status-badge sky" style={{ marginBottom: 10 }}>
                 {post.category}
               </span>
-              <h2 style={{ margin: "0 0 8px 0", fontSize: "1.25rem", color: "#f8fafc" }}>
+              <h2 className="card-title" style={{ fontSize: "1.25rem" }}>
                 {post.title}
               </h2>
               <p style={{ margin: 0, color: "var(--text-secondary)", fontSize: "0.94rem" }}>

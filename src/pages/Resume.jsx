@@ -53,7 +53,7 @@ export default function Resume() {
       <div className="grid-3" style={{ marginBottom: 24 }}>
         <section className="surface-card">
           <h2 style={{ margin: "0 0 8px 0", fontSize: "1rem", color: "var(--accent)" }}>Education</h2>
-          <strong style={{ color: "#f8fafc" }}>{edu.degree}</strong>
+          <strong style={{ color: "var(--text)" }}>{edu.degree}</strong>
           <div style={{ color: "var(--text-secondary)", fontSize: "0.9rem", marginTop: 4 }}>
             {edu.institution} • CGPA {edu.cgpa}
           </div>
@@ -66,7 +66,7 @@ export default function Resume() {
           <h2 style={{ margin: "0 0 8px 0", fontSize: "1rem", color: "var(--accent)" }}>Completed Internships</h2>
           {EXPERIENCES.map((e) => (
             <div key={e.id} style={{ fontSize: "0.9rem", marginBottom: 6 }}>
-              <strong style={{ color: "#f8fafc" }}>{e.company}</strong>
+              <strong style={{ color: "var(--text)" }}>{e.company}</strong>
               <span style={{ color: "var(--muted)" }}> — {e.role}</span>
             </div>
           ))}
@@ -76,7 +76,7 @@ export default function Resume() {
           <h2 style={{ margin: "0 0 8px 0", fontSize: "1rem", color: "var(--accent)" }}>Certifications</h2>
           {CERTIFICATIONS.map((c) => (
             <div key={c.id} style={{ fontSize: "0.9rem", marginBottom: 6 }}>
-              <strong style={{ color: "#f8fafc" }}>{c.title}</strong>
+              <strong style={{ color: "var(--text)" }}>{c.title}</strong>
               <span style={{ color: "var(--muted)" }}> ({c.issued})</span>
             </div>
           ))}

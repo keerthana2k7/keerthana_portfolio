@@ -58,7 +58,7 @@ export default function BlogDetail() {
               style={{ textDecoration: "none" }}
             >
               <span className="status-badge" style={{ marginBottom: 8 }}>{r.category}</span>
-              <h3 style={{ margin: "0 0 6px 0", color: "#f8fafc" }}>{r.title}</h3>
+              <h3 style={{ margin: "0 0 6px 0", color: "var(--text)" }}>{r.title}</h3>
               <span style={{ color: "var(--accent)", fontSize: "0.86rem", fontWeight: 600, display: "inline-flex", alignItems: "center", gap: 4 }}>
                 Read <ArrowRight size={13} />
               </span>

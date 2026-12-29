@@ -25,7 +25,7 @@ export default function Education() {
             <span className="timeline-dot" aria-hidden="true" />
             <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 10, marginBottom: 10 }}>
               <div>
-                <h2 style={{ margin: "0 0 4px 0", fontSize: "1.4rem", color: "#f8fafc" }}>
+                <h2 className="card-title" style={{ fontSize: "1.4rem", marginBottom: 4 }}>
                   {edu.degree}
                 </h2>
                 <div style={{ color: "var(--accent)", fontWeight: 600, display: "inline-flex", alignItems: "center", gap: 6 }}>
@@ -44,7 +44,7 @@ export default function Education() {
               {edu.graduation}
             </p>
 
-            <h3 style={{ margin: "0 0 8px 0", fontSize: "0.96rem", color: "#f8fafc" }}>
+            <h3 style={{ margin: "0 0 8px 0", fontSize: "0.96rem", color: "var(--text)" }}>
               Student Activities &amp; Leadership
             </h3>
             <ul style={{ margin: 0, paddingLeft: 20, color: "var(--text-secondary)" }}>

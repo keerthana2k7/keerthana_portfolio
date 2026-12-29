@@ -59,12 +59,12 @@ export default function CommunityDetail() {
         {evt.recognition && (
           <section className="detail-section aws-spotlight">
             <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6 }}>
-              <Award size={18} color="#fbbf24" />
-              <span style={{ fontSize: "0.78rem", fontWeight: 700, color: "#fbbf24", textTransform: "uppercase" }}>
+              <Award size={18} color="var(--amber)" />
+              <span style={{ fontSize: "0.78rem", fontWeight: 700, color: "var(--amber)", textTransform: "uppercase" }}>
                 {evt.recognition.label}
               </span>
             </div>
-            <h2 style={{ margin: "0 0 6px 0", color: "#fff" }}>{evt.recognition.title}</h2>
+            <h2 style={{ margin: "0 0 6px 0", color: "var(--text)" }}>{evt.recognition.title}</h2>
             <p>{evt.recognition.detail}</p>
           </section>
         )}
@@ -87,17 +87,12 @@ export default function CommunityDetail() {
               {evt.sessions.map((session) => (
                 <div
                   key={`${session.speaker}-${session.title}`}
-                  style={{
-                    background: "rgba(255,255,255,0.025)",
-                    border: "1px solid var(--border)",
-                    borderRadius: "var(--radius-sm)",
-                    padding: "14px 16px",
-                  }}
+                  className="sub-panel"
                 >
                   <div style={{ color: "var(--accent)", fontWeight: 600, fontSize: "0.9rem" }}>
                     {session.speaker}
                   </div>
-                  <h3 style={{ margin: "2px 0 8px 0", fontSize: "1.02rem", color: "#f8fafc" }}>
+                  <h3 style={{ margin: "2px 0 8px 0", fontSize: "1.02rem", color: "var(--text)" }}>
                     {session.title}
                   </h3>
                   {session.topics && session.topics.length > 0 && (

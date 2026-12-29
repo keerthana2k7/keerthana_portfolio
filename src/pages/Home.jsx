@@ -134,7 +134,7 @@ export default function Home() {
               }}
             >
               <div style={{ maxWidth: 740 }}>
-                <h2 style={{ margin: "0 0 8px 0", fontSize: "1.45rem", color: "#fff" }}>
+                <h2 style={{ margin: "0 0 8px 0", fontSize: "clamp(1.2rem, 2vw, 1.45rem)", color: "var(--text)" }}>
                   {awsCert.title} ({awsCert.examCode})
                 </h2>
                 <p style={{ margin: 0, color: "var(--text-secondary)", fontSize: "0.95rem" }}>
@@ -172,7 +172,7 @@ export default function Home() {
               >
                 <div>
                   <Icon size={24} color="var(--accent)" style={{ marginBottom: 12 }} />
-                  <h3 style={{ margin: "0 0 8px 0", color: "#f8fafc", fontSize: "1.12rem" }}>
+                  <h3 style={{ margin: "0 0 8px 0", color: "var(--text)", fontSize: "1.12rem" }}>
                     {card.title}
                   </h3>
                   <p style={{ margin: 0, color: "var(--muted)", fontSize: "0.92rem", lineHeight: 1.6 }}>

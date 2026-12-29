@@ -26,19 +26,13 @@ export default function About() {
           <img
             src={photo}
             alt="Portrait of Keerthana R"
-            width="124"
-            height="124"
-            style={{
-              width: 124,
-              height: 124,
-              borderRadius: 20,
-              objectFit: "cover",
-              border: "1px solid rgba(56, 189, 248, 0.35)",
-              flexShrink: 0,
-            }}
+            width="120"
+            height="120"
+            className="about-portrait"
+            loading="lazy"
           />
-          <div style={{ flex: 1, minWidth: 260 }}>
-            <h2 style={{ margin: "0 0 6px 0", color: "#f8fafc", fontSize: "1.45rem" }}>
+          <div style={{ flex: 1, minWidth: 220 }}>
+            <h2 style={{ margin: "0 0 6px 0", color: "var(--text)", fontSize: "clamp(1.25rem, 2vw, 1.45rem)" }}>
               {PROFILE.name}
             </h2>
             <p style={{ margin: "0 0 6px 0", color: "var(--accent)", fontWeight: 600 }}>

@@ -46,7 +46,7 @@ export default function Skills() {
             <section key={group.title} className="surface-card">
               <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 14 }}>
                 <Icon size={20} color="var(--accent)" />
-                <h2 style={{ margin: 0, fontSize: "1.1rem", color: "#f8fafc" }}>
+                <h2 style={{ margin: 0, fontSize: "1.1rem", color: "var(--text)" }}>
                   {group.title}
                 </h2>
               </div>

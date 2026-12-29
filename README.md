@@ -24,7 +24,7 @@ Personal portfolio website of **Keerthana R**, built with **React 18**, **Vite 6
 - **Projects & Detail Pages:** Filterable showcase with dedicated deep-dive pages for EduCloud, RVKS Farm Management System, and Smart Canteen System.
 - **Skills:** Categorized languages, frameworks, databases, AWS cloud services, developer tools, AI, and core CS fundamentals.
 - **Community & Honors:** Open-source work, TN JUG presentations, meetups, awards, and hackathons with individual detail pages.
-- **Certifications, Education, Blog, About Me & Resume:** Clean dark theme, accessible navigation, reduced-motion support, and public-safe resume preview/download.
+- **Certifications, Education, Blog, About Me & Resume:** Light/Dark mode toggle with system preference detection and persistence, responsive mobile-first layouts, accessible navigation, reduced-motion support, and public-safe resume preview/download.
 
 ---
 

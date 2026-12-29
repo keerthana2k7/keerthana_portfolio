@@ -3,6 +3,7 @@ import { NavLink, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, Linkedin, Menu, X } from "lucide-react";
 import { PROFILE } from "../data/portfolioData";
+import ThemeToggle from "./ThemeToggle";
 
 const PRIMARY_LINKS = [
   { label: "Home", to: "/" },
@@ -121,11 +122,12 @@ export default function Navbar() {
         </div>
 
         <div className="nav-actions">
+          <ThemeToggle />
           <a
             href={PROFILE.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn btn-linkedin"
+            className="btn btn-linkedin nav-linkedin-desktop"
           >
             <Linkedin size={15} /> Connect on LinkedIn
           </a>
@@ -156,15 +158,18 @@ export default function Navbar() {
           >
             <div className="mobile-drawer-header">
               <span className="brand-name">{PROFILE.name}</span>
-              <button
-                type="button"
-                className="mobile-menu-toggle"
-                style={{ display: "inline-flex" }}
-                aria-label="Close navigation menu"
-                onClick={() => setMobileOpen(false)}
-              >
-                <X size={20} />
-              </button>
+              <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                <ThemeToggle />
+                <button
+                  type="button"
+                  className="mobile-menu-toggle"
+                  style={{ display: "inline-flex" }}
+                  aria-label="Close navigation menu"
+                  onClick={() => setMobileOpen(false)}
+                >
+                  <X size={20} />
+                </button>
+              </div>
             </div>
             {ALL_LINKS.map((l) => (
               <NavLink

@@ -47,10 +47,10 @@ export default function Certifications() {
                 </span>
               </div>
 
-              <h2 style={{ margin: "0 0 6px 0", fontSize: "1.35rem", color: "#f8fafc" }}>
+              <h2 className="card-title" style={{ fontSize: "1.35rem", marginBottom: 6 }}>
                 {cert.title}
               </h2>
-              <p style={{ margin: "0 0 12px 0", color: cert.featured ? "#fbbf24" : "var(--accent)", fontWeight: 600 }}>
+              <p className={cert.featured ? "card-amber-meta" : "card-accent-meta"} style={{ margin: "0 0 12px 0" }}>
                 {cert.issuer}
                 {cert.examCode ? ` • Exam Code: ${cert.examCode}` : ""}
               </p>

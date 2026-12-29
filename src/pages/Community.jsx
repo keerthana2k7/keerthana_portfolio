@@ -36,22 +36,11 @@ export default function Community() {
           {COMMUNITY_EVENTS.map((evt) => (
             <article
               key={evt.slug}
-              className="timeline-item surface-card surface-card-interactive"
-              style={
-                evt.priority
-                  ? {
-                      background:
-                        "linear-gradient(135deg, rgba(56, 189, 248, 0.1), rgba(15, 22, 38, 0.96) 65%)",
-                      borderColor: "rgba(56, 189, 248, 0.45)",
-                      padding: "28px 26px",
-                    }
-                  : undefined
-              }
+              className={`timeline-item surface-card surface-card-interactive${evt.priority ? " priority-card" : ""}`}
             >
               <span
-                className="timeline-dot"
+                className={`timeline-dot${evt.priority ? " timeline-dot-priority" : ""}`}
                 aria-hidden="true"
-                style={evt.priority ? { width: 16, height: 16, left: -33 } : undefined}
               />
               <div
                 style={{
@@ -72,13 +61,7 @@ export default function Community() {
                 )}
               </div>
 
-              <h3
-                style={{
-                  margin: "0 0 8px 0",
-                  fontSize: evt.priority ? "1.38rem" : "1.18rem",
-                  color: "#f8fafc",
-                }}
-              >
+              <h3 className={`card-title${evt.priority ? " card-title-lg" : ""}`}>
                 {evt.title}
               </h3>
 
@@ -132,7 +115,7 @@ export default function Community() {
               <span className="status-badge sky" style={{ marginBottom: 10 }}>
                 {item.role}
               </span>
-              <h3 style={{ margin: "0 0 6px 0", fontSize: "1.06rem", color: "#f8fafc" }}>
+              <h3 className="card-title" style={{ fontSize: "1.06rem", marginBottom: 6 }}>
                 {item.title}
               </h3>
               {item.description && (

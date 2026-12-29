@@ -72,16 +72,12 @@ export default function Honors() {
                         <span className={`status-badge ${g.badge}`}>{item.category}</span>
                         {item.date && <span className="status-badge">{item.date}</span>}
                       </div>
-                      <h3 style={{ margin: "0 0 6px 0", fontSize: "1.14rem", color: "#f8fafc" }}>
+                      <h3 className="card-title" style={{ fontSize: "1.14rem", marginBottom: 6 }}>
                         {item.title}
                       </h3>
                       <p
-                        style={{
-                          margin: "0 0 8px 0",
-                          color: item.category === "Award" ? "#fbbf24" : "var(--accent)",
-                          fontSize: "0.86rem",
-                          fontWeight: 600,
-                        }}
+                        className={item.category === "Award" ? "card-amber-meta" : "card-accent-meta"}
+                        style={{ margin: "0 0 8px 0", fontSize: "0.86rem" }}
                       >
                         {item.organizer}
                       </p>

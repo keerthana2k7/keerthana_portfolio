@@ -76,7 +76,7 @@ export default function Projects() {
                     <span className="status-badge sky">{p.categories[0]}</span>
                     <span className="status-badge">{p.status.startsWith("In Progress") ? "In Progress" : p.status}</span>
                   </div>
-                  <h3 style={{ margin: "0 0 8px 0", fontSize: "1.25rem", color: "#f8fafc" }}>
+                  <h3 className="card-title" style={{ fontSize: "1.25rem" }}>
                     {p.title}
                   </h3>
                   <p style={{ margin: "0 0 14px 0", color: "var(--text-secondary)", fontSize: "0.94rem", lineHeight: 1.6 }}>
@@ -139,7 +139,7 @@ export default function Projects() {
                     <span className="status-badge">{p.ownership}</span>
                     <span className="status-badge">{p.status}</span>
                   </div>
-                  <h3 style={{ margin: "0 0 8px 0", fontSize: "1.1rem", color: "#f8fafc" }}>
+                  <h3 className="card-title" style={{ fontSize: "1.1rem" }}>
                     {p.title}
                   </h3>
                   <p style={{ margin: "0 0 12px 0", color: "var(--muted)", fontSize: "0.9rem", lineHeight: 1.6 }}>
